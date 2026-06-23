@@ -1,0 +1,212 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'MS Sans Serif', Geneva, Tahoma, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #ff71ce 0%, #b967ff 50%, #051937 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+/* Janela Principal Estilo OS Antigo */
+.vapor-box {
+    background-color: #011627;
+    border: 3px solid #00f5d4;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 8px 8px 0px #000000;
+}
+
+.window-title {
+    background: linear-gradient(90deg, #ff71ce, #b967ff);
+    color: #000;
+    padding: 6px 10px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #00f5d4;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+.window-buttons span {
+    margin-left: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.window-content {
+    padding: 20px;
+}
+
+/* Visor da Senha */
+.visor-retro {
+    background-color: #000;
+    border: 2px dashed #ff71ce;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.visor-label {
+    color: #ff71ce;
+    font-size: 0.75rem;
+    margin-bottom: 5px;
+    letter-spacing: 2px;
+}
+
+.output-wrapper {
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+#txt-senha {
+    color: #00f5d4;
+    font-family: monospace;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Grid de Configurações */
+.config-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.total-width {
+    grid-column: span 2;
+}
+
+.painel-secao {
+    border: 2px solid #b967ff;
+    padding: 15px;
+    position: relative;
+    background-color: #022135;
+}
+
+legend {
+    color: #fff;
+    background-color: #b967ff;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Seletor de número (< 12 >) */
+.seletor-passo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.retro-btn {
+    background-color: #00f5d4;
+    border: 2px solid #000;
+    color: #000;
+    font-weight: bold;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #000;
+}
+
+.retro-btn:active {
+    box-shadow: 0px 0px 0px #000;
+    transform: translate(2px, 2px);
+}
+
+#num-tamanho {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Alinhamento dos Checkboxes */
+.lista-opcoes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.retro-checkbox {
+    display: flex;
+    align-items: center;
+    color: #00f5d4;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.retro-checkbox input {
+    display: none;
+}
+
+.caixa-custom {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ff71ce;
+    margin-right: 8px;
+    display: inline-block;
+    background-color: #000;
+    position: relative;
+}
+
+.retro-checkbox input:checked + .caixa-custom::after {
+    content: "■";
+    color: #ff71ce;
+    position: absolute;
+    font-size: 12px;
+    top: -3px;
+    left: 1px;
+}
+
+/* Área de Diagnóstico e Força */
+.diagnostico-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.medidor-progresso {
+    background-color: #000;
+    border: 1px solid #b967ff;
+    height: 14px;
+    padding: 2px;
+}
+
+#led-seguranca {
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s, background-color 0.4s;
+}
+
+/* Classes dinâmicas de força */
+.f-fraco #led-seguranca { width: 25%; background-color: #ff71ce; }
+.f-medio #led-seguranca { width: 60%; background-color: #fffb96; }
+.f-forte #led-seguranca { width: 100%; background-color: #00f5d4; }
+
+#msg-tempo {
+    color: #fff;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    font-family: monospace;
+}
+
+@media (max-width: 480px) {
+    .config-grid {
+        grid-template-columns: 1fr;
+    }
+    .total-width {
+        grid-column: span 1;
+    }
+}
