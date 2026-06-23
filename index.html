@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Password Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="vapor-box">
+        <div class="window-title">
+            <span>PASSTOOL_V1.EXE</span>
+            <div class="window-buttons">
+                <span>_</span>
+                <span>🔲</span>
+                <span>X</span>
+            </div>
+        </div>
+
+        <div class="window-content">
+            <div class="visor-retro">
+                <div class="visor-label">SENHA_GERADA:</div>
+                <div class="output-wrapper">
+                    <span id="txt-senha">AG3NT_90s</span>
+                </div>
+            </div>
+
+            <div class="config-grid">
+                <div class="painel-secao">
+                    <legend>COMPRIMENTO</legend>
+                    <div class="seletor-passo">
+                        <button id="btn-reduzir" class="retro-btn">&lt;</button>
+                        <span id="num-tamanho">12</span>
+                        <button id="btn-ampliar" class="retro-btn">&gt;</button>
+                    </div>
+                </div>
+
+                <div class="painel-secao">
+                    <legend>PARAMETROS</legend>
+                    <div class="lista-opcoes">
+                        <label class="retro-checkbox">
+                            <input type="checkbox" id="usar-caixa-alta" checked>
+                            <span class="caixa-custom"></span> A-Z
+                        </label>
+                        <label class="retro-checkbox">
+                            <input type="checkbox" id="usar-caixa-baixa" checked>
+                            <span class="caixa-custom"></span> a-z
+                        </label>
+                        <label class="retro-checkbox">
+                            <input type="checkbox" id="usar-numeros">
+                            <span class="caixa-custom"></span> 0-9
+                        </label>
+                        <label class="retro-checkbox">
+                            <input type="checkbox" id="usar-simbolos">
+                            <span class="caixa-custom"></span> #$%
+                        </label>
+                    </div>
+                </div>
+
+                <div class="painel-secao total-width">
+                    <legend>STATUS DO SISTEMA</legend>
+                    <div class="diagnostico-container">
+                        <div class="medidor-progresso">
+                            <div id="led-seguranca"></div>
+                        </div>
+                        <p id="msg-tempo">Processando matriz de dados...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
